@@ -158,9 +158,12 @@ int LSM6DSOXClass::readGyroscope(float& x, float& y, float& z)
     return 0;
   }
 
-  x = data[0] * 2000.0 / 32768.0;
-  y = data[1] * 2000.0 / 32768.0;
-  z = data[2] * 2000.0 / 32768.0;
+  // LSM6DSOX datasheet, Table 2: 70 mdps/LSB at +/-2000 dps (CTRL2_G = 0x4C).
+  static const float dpsPerLSB = 0.070f;
+
+  x = data[0] * dpsPerLSB;
+  y = data[1] * dpsPerLSB;
+  z = data[2] * dpsPerLSB;
 
   return 1;
 }
